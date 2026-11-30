@@ -886,6 +886,64 @@ describe('ToolManager', () => {
     });
   });
 
+  describe('#ready', () => {
+    /**
+     * Whether a promise has settled.
+     */
+    async function settled(promise: Promise<void>): Promise<boolean> {
+      let done = false;
+      void promise.then(() => (done = true));
+      await flush();
+      return done;
+    }
+
+    it('resolves when the first synchronization is done', async () => {
+      const { context, manager, registry, start } = setup();
+      expect(await settled(manager.ready)).toBe(false);
+      const gate = new PromiseDelegate<void>();
+      context.gate = gate.promise;
+      void start();
+      await waitFor(() => context.registered.length === 1);
+      expect(await settled(manager.ready)).toBe(false);
+      gate.resolve();
+      await manager.ready;
+      expect(registry.toolNames).toEqual(BUILTINS);
+    });
+
+    it('resolves when a synchronization fails', async () => {
+      const { commands, manager, start } = setup();
+      jest.spyOn(commands, 'listCommands').mockImplementationOnce(() => {
+        throw new TypeError('Broken registry');
+      });
+      await start();
+      expect(await settled(manager.ready)).toBe(true);
+    });
+
+    it('resolves when the tools cannot start', async () => {
+      const { manager } = setup();
+      manager.fail('No settings');
+      expect(await settled(manager.ready)).toBe(true);
+    });
+
+    it('resolves when the manager is disposed', async () => {
+      const { manager } = setup();
+      manager.dispose();
+      expect(await settled(manager.ready)).toBe(true);
+    });
+
+    it('resolves without WebMCP', async () => {
+      const { app } = createApp();
+      const manager = new ToolManager({
+        app,
+        registry: new WebMCPRegistry(null),
+        trans
+      });
+      managers.push(manager);
+      manager.sync();
+      expect(await settled(manager.ready)).toBe(true);
+    });
+  });
+
   describe('#sync()', () => {
     it('never runs two synchronizations at once', async () => {
       const { commands, context, manager, settings, start } = setup({
@@ -894,7 +952,7 @@ describe('ToolManager', () => {
       context.delay = 2;
       addCommand(commands, 'a:one');
       void start();
-      await waitFor(() => context.registered.length === 2);
+      await waitFor(() => context.registered.length >= 2);
       addCommand(commands, 'a:two');
       settings.update({ tools: [{ command: 'a:*' }], maxResultLength: 2000 });
       manager.sync();

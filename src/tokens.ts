@@ -36,6 +36,12 @@ export interface IWebMCPRegistry {
    * @throws if WebMCP is not available or the tool name is taken.
    */
   registerTool(tool: IModelContextTool): Promise<IDisposable>;
+
+  /**
+   * Ask browser agents to wait until `promise` settles before they read the
+   * tools of the page. Does nothing when the browser does not support it.
+   */
+  waitForToolsUntil(promise: Promise<unknown>): void;
 }
 
 /**

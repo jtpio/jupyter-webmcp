@@ -156,4 +156,43 @@ describe('WebMCPRegistry', () => {
       expect(registry.toolNames).toEqual([]);
     });
   });
+
+  describe('#waitForToolsUntil()', () => {
+    it('passes the promise to the model context', () => {
+      const context = new FakeModelContext();
+      const registry = new WebMCPRegistry(context);
+      const promise = Promise.resolve();
+      registry.waitForToolsUntil(promise);
+      expect(context.waits).toEqual([promise]);
+    });
+
+    it('does nothing when the browser does not support it', () => {
+      const context = new FakeModelContext();
+      context.waitForToolsUntil = undefined;
+      expect(() =>
+        new WebMCPRegistry(context).waitForToolsUntil(Promise.resolve())
+      ).not.toThrow();
+      expect(() =>
+        new WebMCPRegistry(null).waitForToolsUntil(Promise.resolve())
+      ).not.toThrow();
+    });
+
+    it('logs the errors of the model context', () => {
+      const context = new FakeModelContext();
+      const failure = new DOMException('Not allowed', 'NotAllowedError');
+      context.waitForToolsUntil = () => {
+        throw failure;
+      };
+      const debug = jest.spyOn(console, 'debug').mockImplementation();
+      try {
+        new WebMCPRegistry(context).waitForToolsUntil(Promise.resolve());
+        expect(debug).toHaveBeenCalledWith(
+          '[jupyter-webmcp] waitForToolsUntil() failed:',
+          failure
+        );
+      } finally {
+        debug.mockRestore();
+      }
+    });
+  });
 });

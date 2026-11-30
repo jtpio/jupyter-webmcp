@@ -12,6 +12,18 @@ function setSecureContext(value: boolean): void {
 }
 
 describe('installPolyfill()', () => {
+  beforeAll(() => {
+    // The polyfill needs it, and jsdom does not have it.
+    if (typeof globalThis.crypto?.randomUUID !== 'function') {
+      let count = 0;
+      Object.defineProperty(globalThis.crypto, 'randomUUID', {
+        value: () =>
+          `00000000-0000-4000-8000-${String(++count).padStart(12, '0')}`,
+        configurable: true
+      });
+    }
+  });
+
   afterEach(() => {
     delete (Document.prototype as any).modelContext;
     delete (document as any).modelContext;

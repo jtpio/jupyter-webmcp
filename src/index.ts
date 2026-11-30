@@ -114,6 +114,8 @@ const plugin: JupyterFrontEndPlugin<IWebMCPRegistry> = {
         `${LOG_PREFIX} ${polyfillHint(nullTranslator.load(DOMAIN))}`
       );
     }
+    // The tools register once the page has opened its documents.
+    registry.waitForToolsUntil(manager.ready);
 
     Promise.all([app.restored, settingRegistry.load(PLUGIN_ID)])
       .then(

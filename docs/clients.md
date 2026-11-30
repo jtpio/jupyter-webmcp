@@ -4,7 +4,7 @@ The WebMCP tools of a page are called from the browser that shows the page, or b
 
 Chrome exposes `document.modelContext` only when WebMCP is enabled: with `chrome://flags/#enable-webmcp-testing`, or with `--enable-features=WebMCP` on the command line. A browser that a bridge starts needs the command-line flag. In a browser without WebMCP, the [polyfill](#polyfill) gives the tools to the agents that run in the page, and to no other client.
 
-The tools register when the Jupyter page has opened its documents, a few seconds after the page loads. A client that lists the tools right after a navigation can get an empty list: list them again. A page that has no document to show stays blank and has no tools, for example `/edit/` without a path in Jupyter Notebook, or `notebooks/index.html` without `?path=` in JupyterLite.
+The tools register when the Jupyter page has opened its documents, a few seconds after the page loads. Until then, the page calls `waitForToolsUntil()`, so that the browser agents that support it (Chrome 160 and later) wait for the tools. Chrome waits at most 10 seconds. A client that lists the tools right after a navigation can still get an empty list: list them again. A page that has no document to show stays blank and has no tools, for example `/edit/` without a path in Jupyter Notebook, or `notebooks/index.html` without `?path=` in JupyterLite.
 
 ## ChatGPT desktop app
 
@@ -26,7 +26,7 @@ JSON.parse(await document.modelContext.executeTool(tool, {}));
 
 ## Polyfill
 
-Checked with `@w3c/webmcp-polyfill` 0.1.1, in a Chromium without the WebMCP feature.
+Checked with `@w3c/webmcp-polyfill` 0.2.1, in a Chromium without the WebMCP feature.
 
 The [WebMCP polyfill](https://github.com/w3c-oss/webmcp-polyfill) implements `document.modelContext` in JavaScript. The extension installs it when the browser has no WebMCP, and the status bar then shows `WebMCP: 21 tools (polyfill)`. In a browser with WebMCP, the extension does not load the polyfill.
 
