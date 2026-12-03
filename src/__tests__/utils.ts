@@ -88,6 +88,14 @@ export class FakeModelContext implements IModelContext {
    * When set, registrations reject with this error.
    */
   error: Error | null = null;
+  /**
+   * The promises passed to `waitForToolsUntil`, in order.
+   */
+  waits: Promise<unknown>[] = [];
+
+  waitForToolsUntil?: (promise: Promise<unknown>) => void = promise => {
+    this.waits.push(promise);
+  };
 
   async registerTool(
     tool: IModelContextTool,

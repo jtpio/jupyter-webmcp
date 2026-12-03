@@ -33,6 +33,44 @@ test('the status bar item should list the tools', async ({ page }) => {
   await expect(dialog).toHaveCount(0);
 });
 
+test('the page should ask browser agents to wait for its tools', async ({
+  page
+}) => {
+  const supported = await page.evaluate(
+    () =>
+      typeof (window as any).ModelContext?.prototype.waitForToolsUntil ===
+      'function'
+  );
+  test.skip(!supported, 'waitForToolsUntil() needs Chrome 160 or later.');
+
+  // Record the calls from the start of the page.
+  await page.addInitScript(() => {
+    const prototype = (window as any).ModelContext.prototype;
+    const original = prototype.waitForToolsUntil;
+    const calls: Record<string, unknown>[] = [];
+    (window as any).waitCalls = calls;
+    prototype.waitForToolsUntil = function (promise: Promise<unknown>) {
+      const call: Record<string, unknown> = { error: null, tools: null };
+      calls.push(call);
+      void promise.then(async () => {
+        const tools = await (document as any).modelContext.getTools();
+        call.tools = tools.length;
+      });
+      try {
+        return original.call(this, promise);
+      } catch (error) {
+        call.error = String(error);
+        throw error;
+      }
+    };
+  });
+  await page.reload();
+  await waitForTools(page, ALL_TOOLS);
+  await expect
+    .poll(() => page.evaluate(() => (window as any).waitCalls))
+    .toEqual([{ error: null, tools: ALL_TOOLS.length }]);
+});
+
 test('other extensions should register tools with the registry', async ({
   page
 }) => {
