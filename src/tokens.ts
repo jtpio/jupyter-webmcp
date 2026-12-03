@@ -9,9 +9,16 @@ import { IModelContextTool } from './modelcontext';
  */
 export interface IWebMCPRegistry {
   /**
-   * Whether the browser exposes the WebMCP API for this page.
+   * Whether the page has the WebMCP API, from the browser or from a
+   * polyfill.
    */
   readonly isAvailable: boolean;
+
+  /**
+   * Whether a polyfill provides the WebMCP API: only the agents that run in
+   * the page can then call the tools.
+   */
+  readonly isPolyfilled: boolean;
 
   /**
    * Names of the tools registered through this registry.
@@ -29,6 +36,12 @@ export interface IWebMCPRegistry {
    * @throws if WebMCP is not available or the tool name is taken.
    */
   registerTool(tool: IModelContextTool): Promise<IDisposable>;
+
+  /**
+   * Ask browser agents to wait until `promise` settles before they read the
+   * tools of the page. Does nothing when the browser does not support it.
+   */
+  waitForToolsUntil(promise: Promise<unknown>): void;
 }
 
 /**

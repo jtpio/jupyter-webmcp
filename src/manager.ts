@@ -3,6 +3,7 @@ import { IDefaultFileBrowser } from '@jupyterlab/filebrowser';
 import { ISettingRegistry } from '@jupyterlab/settingregistry';
 import { TranslationBundle } from '@jupyterlab/translation';
 import { CommandRegistry } from '@lumino/commands';
+import { PromiseDelegate } from '@lumino/coreutils';
 import { IDisposable } from '@lumino/disposable';
 import { Signal } from '@lumino/signaling';
 import { LOG_PREFIX } from './commands';
@@ -87,6 +88,14 @@ export class ToolManager implements IDisposable {
   }
 
   /**
+   * Resolves when the first synchronization is done, or when the tools
+   * cannot start. It never rejects.
+   */
+  get ready(): Promise<void> {
+    return this._ready.promise;
+  }
+
+  /**
    * Whether tools must not run a command (it matches `blockedCommands`).
    */
   isBlocked(commandId: string): boolean {
@@ -112,6 +121,7 @@ export class ToolManager implements IDisposable {
   fail(reason: unknown): void {
     this._error = errorMessage(reason);
     this._unregisterAll();
+    this._ready.resolve();
   }
 
   /**
@@ -121,6 +131,7 @@ export class ToolManager implements IDisposable {
    */
   sync(): void {
     if (!this._registry.isAvailable || this._error || this._isDisposed) {
+      this._ready.resolve();
       return;
     }
     if (this._syncing) {
@@ -138,6 +149,7 @@ export class ToolManager implements IDisposable {
       })
       .finally(() => {
         this._syncing = null;
+        this._ready.resolve();
         if (this._pending) {
           this._pending = false;
           this.sync();
@@ -155,6 +167,7 @@ export class ToolManager implements IDisposable {
     this._isDisposed = true;
     this._unregisterAll();
     this._executor.dispose();
+    this._ready.resolve();
     Signal.clearData(this);
   }
 
@@ -345,6 +358,7 @@ export class ToolManager implements IDisposable {
   private _syncing: Promise<void> | null = null;
   private _pending = false;
   private _isDisposed = false;
+  private _ready = new PromiseDelegate<void>();
 }
 
 /**
