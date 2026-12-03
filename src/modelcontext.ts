@@ -21,6 +21,11 @@ export interface IToolAnnotations {
    * The tool performs a significant action that is hard to reverse.
    */
   consequentialHint?: boolean;
+  /**
+   * The tool is for debugging and developer tools, not for the tasks of the
+   * user.
+   */
+  debugging?: boolean;
 }
 
 /**
@@ -83,11 +88,17 @@ export interface IModelContext {
     tool: IModelContextTool,
     options?: { signal?: AbortSignal }
   ): Promise<void>;
+
+  /**
+   * Ask browser agents to wait until `promise` settles before they read the
+   * tools of the page. Browsers without it (before Chrome 160) do not wait.
+   */
+  waitForToolsUntil?(promise: Promise<unknown>): void;
 }
 
 /**
- * The `ModelContext` of the document, or `null` when the browser does not
- * support WebMCP or the feature is not enabled.
+ * The `ModelContext` of the document, from the browser or from a polyfill,
+ * or `null` when the page has none.
  */
 export function getModelContext(): IModelContext | null {
   const doc = document as unknown as { modelContext?: IModelContext };

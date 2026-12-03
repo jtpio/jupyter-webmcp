@@ -188,7 +188,7 @@ jobs:
       - uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
       - uses: jupyterlab/maintainer-tools/.github/actions/check-links@v1
         with:
-          ignore_links: "https://jtpio.github.io/jupyter-webmcp/.*"
+          ignore_links: "https://jtpio.github.io/jupyter-webmcp/.* https://github.com/jtpio/jupyter-webmcp/(blob|tree)/.*"
 
   report_failure:
     name: Report the failure of the weekly run
