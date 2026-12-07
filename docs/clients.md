@@ -4,7 +4,7 @@ The WebMCP tools of a page are called from the browser that shows the page, or b
 
 Chrome exposes `document.modelContext` only when WebMCP is enabled: with `chrome://flags/#enable-webmcp-testing`, or with `--enable-features=WebMCP` on the command line. A browser that a bridge starts needs the command-line flag. In a browser without WebMCP, the [polyfill](#polyfill) gives the tools to the agents that run in the page, and to no other client.
 
-The tools register when the Jupyter page has opened its documents, a few seconds after the page loads. Until then, the page calls `waitForToolsUntil()`, so that the browser agents that support it (Chrome 160 and later) wait for the tools. Chrome waits at most 10 seconds. A client that lists the tools right after a navigation can still get an empty list: list them again. A page that has no document to show stays blank and has no tools, for example `/edit/` without a path in Jupyter Notebook, or `notebooks/index.html` without `?path=` in JupyterLite.
+The tools register when the Jupyter page has opened its documents, a few seconds after the page loads. When the extension starts, after the `load` event, it calls `waitForToolsUntil()`, so that the browser agents that support it (Chrome 160 and later) wait for the tools. Chrome waits at most 10 seconds. An agent that reads the tools before the extension starts gets an empty list, and `getTools()` and the CDP `WebMCP` domain do not wait: list the tools again. A page that has no document to show stays blank and has no tools, for example `/edit/` without a path in Jupyter Notebook, or `notebooks/index.html` without `?path=` in JupyterLite.
 
 ## ChatGPT desktop app
 
@@ -23,6 +23,8 @@ const tools = await document.modelContext.getTools();
 const tool = tools.find(tool => tool.name === 'get_context');
 JSON.parse(await document.modelContext.executeTool(tool, {}));
 ```
+
+From Chrome 160, `getTools()` returns `Tool` objects. Read their attributes, such as `tool.name` and `tool.inputSchema`: `JSON.stringify(tool)` gives `{}`, and `{...tool}` copies nothing.
 
 ## Polyfill
 
