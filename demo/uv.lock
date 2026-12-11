@@ -1405,16 +1405,16 @@ wheels = [
 
 [[package]]
 name = "jupyterlite-core"
-version = "0.8.7"
+version = "0.8.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "doit" },
     { name = "jupyter-core" },
     { name = "pycparser", marker = "platform_python_implementation == 'PyPy'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/49/5f076115c4011bf90a5d7d77f6e70a0064b68e75e0e2703e109670336db8/jupyterlite_core-0.8.7.tar.gz", hash = "sha256:22ff5f082d02d4ce8603872833c5a158e2fa6428e56606829c6f03e56acdbc4b", size = 15842139, upload-time = "2026-10-30T20:37:37.019Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/47/a2813dfcd5969dd3df711a7114629ed46e394b1ece9a8ee266c90c79f5b9/jupyterlite_core-0.8.8.tar.gz", hash = "sha256:bcb8e91e6572079ae204e2bda21de0f355dbcfaafe6f554cbfb51a3b8e8d1c24", size = 15864745, upload-time = "2026-12-04T10:14:37.854Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/40/a148eb83973036831ac232ce07955d5067615df7eced775ae7436348ada8/jupyterlite_core-0.8.7-py3-none-any.whl", hash = "sha256:2fae74ca1573a60168b06fd4e2179af7363c6109de6a1bfd4100bf8e507a7887", size = 15857736, upload-time = "2026-10-30T20:37:33.379Z" },
+    { url = "https://files.pythonhosted.org/packages/45/88/67fed6c12effea8f3f05ecba4b98b480ec02728926ebe1422b7f63b6baf8/jupyterlite_core-0.8.8-py3-none-any.whl", hash = "sha256:9dfea354dcada28b34142388ab6d7183bef816dfe2dc431b4b8174586e7f8434", size = 15879877, upload-time = "2026-12-04T10:14:33.969Z" },
 ]
 
 [package.optional-dependencies]
@@ -1442,15 +1442,15 @@ wheels = [
 
 [[package]]
 name = "jupyterlite-pyodide-kernel"
-version = "0.8.7"
+version = "0.8.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jupyterlite-core" },
     { name = "pkginfo" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/91/60/fc0f4e122925dc9be9f3b2e0b2e6fc41993ac88b697caa1d00bc718c519d/jupyterlite_pyodide_kernel-0.8.7.tar.gz", hash = "sha256:b3f596a7452600f62af7bc9530cec49f70106a8e59e59290f4c6e9fb36d0f2f1", size = 210434, upload-time = "2026-11-05T16:37:39.207Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/ae/e2e09b5cc1f1639a7a1d27bb0ec74288300af384d44c8ca719f76b1e095e/jupyterlite_pyodide_kernel-0.8.8.tar.gz", hash = "sha256:ae8170412c804f21fb19b7e9668dba151f1a2f28de69fd60739301020a74e73c", size = 211232, upload-time = "2026-12-08T08:26:32.703Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f3/fc/fc65ef07ea7f42ec2f9919bb79249bbc13d8c2e0c42ab715f0e5e1f20a3d/jupyterlite_pyodide_kernel-0.8.7-py3-none-any.whl", hash = "sha256:367f74c99ff8ae518f537d077659ade10d305aeb8e089811b4beb81a8dbafb15", size = 223017, upload-time = "2026-11-05T16:37:35.949Z" },
+    { url = "https://files.pythonhosted.org/packages/df/d3/9fea5c69d4bd27a2b4c14d8c41e5a5f36ba6bb2e46ea8e9bff7e1d65621e/jupyterlite_pyodide_kernel-0.8.8-py3-none-any.whl", hash = "sha256:9a5815b7ca169e963f811e6262f0e4c1f4add1eca02e47607f58b5b07b370ea9", size = 223709, upload-time = "2026-12-08T08:26:30.493Z" },
 ]
 
 [[package]]
@@ -2291,15 +2291,15 @@ wheels = [
 
 [[package]]
 name = "plotly"
-version = "7.1.0"
+version = "7.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "narwhals" },
     { name = "packaging" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/49/c3/72b369f5ed7701b04ab0ea3dcf83e9bbce71c0b3bc6f07f87568550d09ea/plotly-7.1.0.tar.gz", hash = "sha256:f860166a4a3d78c69cb1f4a15f28a5c8283eade98a282a698f3bb853a449ace5", size = 6689315, upload-time = "2026-09-15T19:21:21.75Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/40/23/ed969530891a2fd44991f9d4c733ff349d87903b11d75366f1dee607f3ef/plotly-7.2.0.tar.gz", hash = "sha256:0c8299da0556ba9bf18d157f23982d189b627492a6c3cafba9d010b1b6ccb746", size = 6699266, upload-time = "2026-11-24T21:33:02.618Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/7d/905a3a3d51087515719058c94cfbda2ff0fc14417c20d557ae3e82d8b250/plotly-7.1.0-py3-none-any.whl", hash = "sha256:dbb7fa18afce40d0a8e80d1bf162eceb3faa0ce5a77fe741ad09a74cf78f53f3", size = 9692368, upload-time = "2026-09-15T19:21:18.331Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/43/86c04582164c54476d4dae5c053af82ba70b975f5babbf183ae6e51159b9/plotly-7.2.0-py3-none-any.whl", hash = "sha256:51ed86a5e71b0abfe4df9679a1da0564f9e7e93d5dc7cb35d433256b2cfce854", size = 9702562, upload-time = "2026-11-24T21:33:00.154Z" },
 ]
 
 [[package]]
